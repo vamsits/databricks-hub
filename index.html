@@ -188,4 +188,68 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; border-bottom: 1px solid var(--bord
 .accordion-header:hover { background: var(--bg-elevated); }
 .accordion-title { font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.75rem; }
 .accordion-icon { transition: transform 0.3s; color: var(--text-muted); font-size: 0.9rem; }
-.accordion-item.active .accordion-icon { transform: rotate(180deg); color: var
+.accordion-item.active .accordion-icon { transform: rotate(180deg); color: var(--accent-teal); }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: var(--bg-secondary); }
+.accordion-body { padding: 1.5rem; border-top: 1px solid var(--border); }
+
+/* GLOSSARY & SEARCH */
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.glossary-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: all 0.2s; }
+.glossary-card:hover { border-color: var(--accent-teal); background: var(--bg-elevated); }
+.glossary-term { font-weight: 700; color: var(--text-primary); font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; justify-content: space-between; }
+
+/* FOOTER */
+footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 3rem 0 2rem; color: var(--text-secondary); font-size: 0.875rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; position: absolute; top: var(--nav-height); left: 0; right: 0; background: var(--bg-card); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem; }
+  .nav-links.show { display: flex; }
+  .hamburger { display: flex; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">Δ</div>
+      <span>Databricks Knowledge Hub</span>
+    </a>
+    
+    <div class="nav-links" id="navLinks">
+      <a href="#whats-new">What's New</a>
+      <a href="#dbsql">Databricks SQL</a>
+      <a href="#pyspark">PySpark & Spark</a>
+      <a href="#optimizations">Optimizations</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#resources">Resources</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="nav-search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search references..." onkeyup="filterContent()">
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tag">
+        <span style="width: 8px; height: 8px; background: var(--accent-orange); border-radius: 50%; display: inline-block;"></span>
+        Updated November 30, 2026
+      </div>
